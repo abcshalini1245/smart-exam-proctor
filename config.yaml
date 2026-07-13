@@ -1,0 +1,63 @@
+# Enterprise Face Detection Configuration
+project:
+  name: "face_detection_enterprise"
+  seed: 42
+  device: 0
+
+dataset:
+  path: "C:\\Users\\shalini upadhyay\\OneDrive\\Desktop\\face detection final\\face_detection_enterprise\\archive (1)"
+  train_images: 13386
+  valid_images: 3347
+  nc: 1
+  names: ["face"]
+  data_yaml: "data.yaml"
+
+training:
+  model_sizes: ["n", "s", "m"]  # Train 3 models
+  epochs: 50  # More epochs for convergence
+  batch_size: 8  # Increase if GPU memory allows
+  image_size: 640
+  workers: 2
+  patience: 30
+  
+  # Advanced augmentation
+  augmentation:
+    mosaic: 1.0
+    mixup: 0.2
+    copy_paste: 0.2
+    albumentations: true  # Extra augmentations
+
+hyperparameters:
+  lr0: 0.01
+  lrf: 0.1
+  weight_decay: 0.0005
+  warmup_epochs: 5
+  cos_lr: true
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 15
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+
+evaluation:
+  confidence_thresholds: [0.25, 0.35, 0.45, 0.55]
+  iou_threshold: 0.45
+  save_json: true
+  plots: true
+
+export:
+  formats: ["onnx", "engine", "torchscript"]
+  optimize: true
+
+cross_validation:
+  enabled: false
+  folds: 5
+
+ensemble:
+  enabled: true
+  weights: "optimal"  # or "equal"
